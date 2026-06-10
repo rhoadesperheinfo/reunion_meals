@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rhoades Family Reunion 2026 — Meal Sign-up</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green:#1D9E75;--green-d:#085041;--green-l:#e1f5ee;
+  --amber:#EF9F27;--amber-d:#633806;--amber-l:#faeeda;
+  --blue:#378ADD;--blue-d:#0C447C;--blue-l:#e6f1fb;
+  --coral:#D85A30;--coral-d:#4A1B0C;--coral-l:#faece7;
+  --red:#E24B4A;--red-d:#501313;--red-l:#fcebeb;
+  --ink:#1a1714;--muted:#6b6560;--sand:#f7f4ef;--sand-m:#e8e3da;
+  --white:#fff;--radius:14px;--shadow:0 4px 24px rgba(0,0,0,.08);
+}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--sand);color:var(--ink);min-height:100vh;line-height:1.6;font-size:15px}
+
+.hero{background:linear-gradient(160deg,#0a2e20 0%,#1D9E75 60%,#0c3355 100%);color:#fff;padding:48px 20px 52px;text-align:center}
+.hero-eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.65;margin-bottom:10px}
+.hero-title{font-size:clamp(26px,5vw,42px);font-weight:600;line-height:1.1;margin-bottom:8px}
+.hero-sub{font-size:14px;opacity:.8;max-width:420px;margin:0 auto}
+
+.main{max-width:680px;margin:0 auto;padding:32px 16px 80px}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:28px}
+.stat{background:var(--white);border:1px solid var(--sand-m);border-radius:12px;padding:14px;text-align:center;box-shadow:var(--shadow)}
+.stat-n{font-size:26px;font-weight:600;color:var(--ink)}
+.stat-l{font-size:11px;color:var(--muted);margin-top:2px}
+
+.day-card{background:var(--white);border:1px solid var(--sand-m);border-radius:var(--radius);margin-bottom:16px;overflow:hidden;box-shadow:var(--shadow)}
+.day-header{padding:14px 20px;border-bottom:1px solid var(--sand-m);background:var(--sand)}
+.day-label{font-size:16px;font-weight:600}
+.day-date{font-size:12px;color:var(--muted);margin-top:2px}
+.meals{display:grid;grid-template-columns:1fr 1fr}
+@media(max-width:480px){.meals{grid-template-columns:1fr}}
+.meal{padding:18px 20px;border-right:1px solid var(--sand-m)}
+.meal:last-child{border-right:none}
+@media(max-width:480px){.meal{border-right:none;border-bottom:1px solid var(--sand-m)}.meal:last-child{border-bottom:none}}
+.meal-icon{font-size:22px;color:var(--muted);margin-bottom:6px}
+.meal-type{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:12px}
+
+.slot-taken{background:var(--sand);border-radius:10px;padding:12px 14px}
+.slot-name{font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px;color:var(--ink)}
+.slot-name i{color:var(--green);font-size:16px}
+.slot-meal{font-size:12px;color:var(--muted);margin-top:3px}
+.slot-msg{font-size:12px;color:var(--muted);margin-top:3px;font-style:italic}
+.remove-btn{margin-top:10px;display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--red-d);background:var(--red-l);border:1px solid rgba(226,75,74,.25);border-radius:6px;padding:4px 10px;cursor:pointer;font-family:inherit;transition:opacity .15s}
+.remove-btn:hover{opacity:.75}
+
+.open-badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--amber-d);background:var(--amber-l);border-radius:6px;padding:3px 10px;margin-bottom:10px}
+.signup-btn{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;padding:8px 16px;border-radius:8px;border:1.5px solid var(--green);background:var(--green-l);color:var(--green-d);cursor:pointer;font-family:inherit;transition:all .15s}
+.signup-btn:hover{background:var(--green);color:#fff}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;z-index:999;padding:20px;opacity:0;pointer-events:none;transition:opacity .2s}
+.modal-overlay.active{opacity:1;pointer-events:all}
+.modal{background:var(--white);border-radius:var(--radius);padding:28px;width:100%;max-width:400px;box-shadow:0 16px 48px rgba(0,0,0,.18);transform:translateY(10px);transition:transform .2s}
+.modal-overlay.active .modal{transform:translateY(0)}
+.modal-title{font-size:17px;font-weight:600;margin-bottom:4px}
+.modal-sub{font-size:13px;color:var(--muted);margin-bottom:20px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-bottom:5px}
+.field input{width:100%;padding:9px 13px;font-size:14px;border:1px solid var(--sand-m);border-radius:8px;font-family:inherit;color:var(--ink);background:var(--white);transition:border .15s}
+.field input:focus{outline:none;border-color:var(--green)}
+.field-err{font-size:12px;color:var(--red);margin-top:4px;display:none}
+.modal-btns{display:flex;gap:8px;justify-content:flex-end;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;padding:8px 16px;border-radius:8px;border:1px solid var(--sand-m);background:var(--white);color:var(--ink);cursor:pointer;font-family:inherit;transition:background .15s}
+.btn:hover{background:var(--sand)}
+.btn-primary{background:var(--green);border-color:var(--green);color:#fff}
+.btn-primary:hover{background:var(--green-d)}
+
+.saving-note{text-align:center;font-size:12px;color:var(--muted);margin-top:16px;display:none}
+footer{text-align:center;padding:32px 16px;font-size:12px;color:var(--muted);border-top:1px solid var(--sand-m)}
+footer a{color:var(--green);text-decoration:none}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-eyebrow">Rhoades Family Reunion 2026</div>
+  <h1 class="hero-title">Meal Sign-up</h1>
+  <p class="hero-sub">June 24–26 &nbsp;·&nbsp; One slot per meal &nbsp;·&nbsp; Sign up to be responsible for that meal</p>
+</div>
+
+<div class="main">
+
+  <div class="stats">
+    <div class="stat"><div class="stat-n" id="stat-filled">–</div><div class="stat-l">Slots filled</div></div>
+    <div class="stat"><div class="stat-n" id="stat-open">–</div><div class="stat-l">Still open</div></div>
+    <div class="stat"><div class="stat-n">6</div><div class="stat-l">Total meals</div></div>
+  </div>
+
+  <div id="days-container"></div>
+  <div class="saving-note" id="saving-note"><i class="ti ti-loader"></i> Saving...</div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <div class="modal-title" id="modal-title">Sign up</div>
+    <div class="modal-sub" id="modal-sub"></div>
+    <div class="field">
+      <label for="m-name">Your name <span style="color:var(--red)">*</span></label>
+      <input type="text" id="m-name" placeholder="e.g. Sarah Rhoades" maxlength="60" />
+      <div class="field-err" id="m-err">Please enter your name.</div>
+    </div>
+    <div class="field">
+      <label for="m-meal">What are you making? <span style="color:var(--muted);font-weight:400">(optional)</span></label>
+      <input type="text" id="m-meal" placeholder="e.g. BBQ ribs & corn on the cob" maxlength="100" />
+    </div>
+    <div class="field">
+      <label for="m-msg">Message <span style="color:var(--muted);font-weight:400">(optional)</span></label>
+      <input type="text" id="m-msg" placeholder="e.g. Will need the grill by 5pm!" maxlength="120" />
+    </div>
+    <div class="modal-btns">
+      <button class="btn" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="submitSignup()"><i class="ti ti-check"></i> Sign me up</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Rhoades Family Reunion 2026 &nbsp;·&nbsp; <a href="index.html">Back to trip itinerary</a>
+</footer>
+
+<script>
+const DAYS=[
+  {key:'wed24',label:'Wednesday',date:'June 24, 2026'},
+  {key:'thu25',label:'Thursday', date:'June 25, 2026'},
+  {key:'fri26',label:'Friday',   date:'June 26, 2026'},
+];
+const MEALS=[
+  {key:'lunch', label:'Lunch',  icon:'ti-sun'},
+  {key:'dinner',label:'Dinner', icon:'ti-moon'},
+];
+
+// ── Firebase Realtime Database (free tier) for persistence ──────────────
+// Using JSONBin.io as a simple free shared storage — no account needed for reading
+// For a production version, replace with Firebase. For now we use localStorage
+// mirrored with a simple shared key via a free API.
+
+// Since this is hosted as a static site, we use localStorage for demo
+// and show instructions for upgrading to Firebase for true shared state.
+const DB_KEY='rhoades_reunion_2026_meals';
+
+function loadData(){
+  try{return JSON.parse(localStorage.getItem(DB_KEY)||'{}')}catch(e){return{}}
+}
+function saveData(data){
+  localStorage.setItem(DB_KEY,JSON.stringify(data));
+}
+
+let signups=loadData();
+let activeKey=null;
+
+function render(){
+  const container=document.getElementById('days-container');
+  container.innerHTML='';
+  let filled=0;
+  for(const d of DAYS){
+    const card=document.createElement('div');
+    card.className='day-card';
+    card.innerHTML=`<div class="day-header"><div class="day-label">${d.label}</div><div class="day-date">${d.date}</div></div><div class="meals" id="meals-${d.key}"></div>`;
+    container.appendChild(card);
+    const mealsDiv=document.getElementById('meals-'+d.key);
+    for(const m of MEALS){
+      const key=d.key+'_'+m.key;
+      const data=signups[key];
+      if(data)filled++;
+      const mDiv=document.createElement('div');
+      mDiv.className='meal';
+      if(data){
+        mDiv.innerHTML=`
+          <div class="meal-icon"><i class="ti ${m.icon}"></i></div>
+          <div class="meal-type">${m.label}</div>
+          <div class="slot-taken">
+            <div class="slot-name"><i class="ti ti-circle-check"></i>${esc(data.name)}</div>
+            ${data.meal?`<div class="slot-meal"><i class="ti ti-chef-hat" style="font-size:12px;margin-right:3px"></i>${esc(data.meal)}</div>`:''}
+            ${data.msg?`<div class="slot-msg">"${esc(data.msg)}"</div>`:''}
+            <button class="remove-btn" onclick="removeSlot('${key}')"><i class="ti ti-x" style="font-size:13px"></i> Remove</button>
+          </div>`;
+      }else{
+        mDiv.innerHTML=`
+          <div class="meal-icon"><i class="ti ${m.icon}"></i></div>
+          <div class="meal-type">${m.label}</div>
+          <div class="open-badge"><i class="ti ti-clock" style="font-size:13px"></i> Open</div><br>
+          <button class="signup-btn" onclick="openModal('${key}','${d.label} ${m.label}')"><i class="ti ti-plus" style="font-size:14px"></i> Sign up</button>`;
+      }
+      mealsDiv.appendChild(mDiv);
+    }
+  }
+  document.getElementById('stat-filled').textContent=filled;
+  document.getElementById('stat-open').textContent=6-filled;
+}
+
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+
+function openModal(key,label){
+  activeKey=key;
+  document.getElementById('modal-title').textContent='Sign up — '+label;
+  document.getElementById('modal-sub').textContent="You'll be responsible for this meal. Fill in your details below.";
+  document.getElementById('m-name').value='';
+  document.getElementById('m-meal').value='';
+  document.getElementById('m-msg').value='';
+  document.getElementById('m-err').style.display='none';
+  document.getElementById('modal-overlay').classList.add('active');
+  setTimeout(()=>document.getElementById('m-name').focus(),100);
+}
+
+function closeModal(){
+  document.getElementById('modal-overlay').classList.remove('active');
+  activeKey=null;
+}
+
+function submitSignup(){
+  const name=document.getElementById('m-name').value.trim();
+  if(!name){document.getElementById('m-err').style.display='block';return;}
+  document.getElementById('m-err').style.display='none';
+  signups[activeKey]={
+    name,
+    meal:document.getElementById('m-meal').value.trim(),
+    msg:document.getElementById('m-msg').value.trim(),
+    ts:Date.now()
+  };
+  saveData(signups);
+  closeModal();
+  render();
+}
+
+function removeSlot(key){
+  if(!confirm('Remove this signup?'))return;
+  delete signups[key];
+  saveData(signups);
+  render();
+}
+
+document.getElementById('modal-overlay').addEventListener('click',function(e){if(e.target===this)closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+document.getElementById('m-name').addEventListener('keydown',e=>{if(e.key==='Enter')submitSignup();});
+
+render();
+</script>
+</body>
+</html>
